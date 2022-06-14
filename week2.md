@@ -23,3 +23,22 @@ CPU0結構 = ALU +暫存器 + 控制單元 (所有處理器都有的基本元件
 ![](https://github.com/stereomp3/sp110b/raw/master/note/picture/CPU0%E8%B7%B3%E8%BA%8D%E6%8C%87%E4%BB%A4.png)
 * 堆疊指令: PUSH, POP, ... ， -4是因為一個word佔4 bytes
 ![](https://github.com/stereomp3/sp110b/raw/master/note/picture/CPU0%E5%A0%86%E7%96%8A%E6%8C%87%E4%BB%A4.png)
+## CPU0指令格式
+* A型的C只能表示 +2048 ~ -2047，暫存器有3個
+
+* L型的C可以表示 +32768 ~ -32767，暫存器有2個
+
+* J型的C可以表示 +(2^23) ~ -(2^23-1)，沒有暫存器
+![](https://github.com/stereomp3/sp110b/raw/master/note/picture/CPU0%E6%8C%87%E4%BB%A4%E6%A0%BC%E5%BC%8F.png)
+## CPU0 狀態暫存器
+現在很多硬體都會保留位元，而且通常在好幾代以後會用到保留位元，像Ascii使用8bytes，但它只有用7bytes。
+
+BIG5在把中文加入系統中時，就有用到第8個byte，表示中文的前部分，後面8bytes表示後部分，這樣一共可以表達3萬多個字符((256-128)*256)，足以把常用的中文紀錄了!
+
+![](https://github.com/stereomp3/sp110b/raw/master/note/picture/CPU0%E7%8B%80%E6%85%8B%E6%9A%AB%E5%AD%98%E5%99%A8.png)
+
+處理器模式現在處裡器基本都有，像RISC-V就有3種模式
+## CPU0的程式執行
+>**程式運作的過程中，指令會一個一個被提取後執行，直到跳躍指令出現為止**
+
+>**一個指令執行包含下面主要的三階段**
