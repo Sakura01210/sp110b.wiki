@@ -20,6 +20,7 @@ CPU0結構 = ALU +暫存器 + 控制單元 (所有處理器都有的基本元件
 * 運算指令: ADD, SUB, XOR, SHL, ROL, ...，C語言沒有支援左旋右璇的功能，需要自己寫
 ![](https://github.com/stereomp3/sp110b/raw/master/note/picture/CPU0%E9%81%8B%E7%AE%97%E6%8C%87%E4%BB%A4.png)
 * 跳躍指令: JMP, JGT, JGE, ...，執行過一次CALL跳到副程式還要再進副程式(函數...)，要把LR丟到堆疊裡面，不然會回不去主程式
+
 ![](https://github.com/stereomp3/sp110b/raw/master/note/picture/CPU0%E8%B7%B3%E8%BA%8D%E6%8C%87%E4%BB%A4.png)
 * 堆疊指令: PUSH, POP, ... ， -4是因為一個word佔4 bytes
 ![](https://github.com/stereomp3/sp110b/raw/master/note/picture/CPU0%E5%A0%86%E7%96%8A%E6%8C%87%E4%BB%A4.png)
