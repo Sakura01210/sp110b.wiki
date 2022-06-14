@@ -73,5 +73,6 @@ BIG5在把中文加入系統中時，就有用到第8個byte，表示中文的�
 * Bit 12 - Bit 14 表示 funct (在確定指令屬於哪一個 Type 後，觀察 Funct 來判斷該指令是哪一個操作)
 * Bit 7 - Bit 11 表示 rd (目標暫存器)
 * Bit 0 - Bit 6 為 opcode (用於辨別 Type)
-以 *addi* 指令為例，該指令會將 rs1 存放的數值加上立即數後將結果存放到 rd 中。I-Type 指令的 *opcode* 統一為 0010011，而 addi 的 funct3 為 000。
-再以 *xori* 為例，該指令會將 rs1 存放的數值與立即數進行按位元的 xor 操作，完成後再將結果存放到 rd 中。而 xori 的 funct3 會是 100。
+
+以 addi 指令為例，該指令會將 rs1 存放的數值加上立即數後將結果存放到 rd 中。I-Type 指令的 opcode 統一為 0010011，而 addi 的 funct3 為 000。
+再以 xori 為例，該指令會將 rs1 存放的數值與立即數進行按位元的 xor 操作，完成後再將結果存放到 rd 中。而 xori 的 funct3 會是 100。
