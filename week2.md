@@ -54,3 +54,24 @@ BIG5在把中文加入系統中時，就有用到第8個byte，表示中文的�
 * 現在能學的組合語言應該是RISK-V和x86，不過這東西變換太快了，以後會用的組合語言通常都不是現在學的
 * CPU0的架構和內容可以看[系統程式 -- 第三章 組合語言](https://www.slideshare.net/ccckmit/3-73472890)，課程到後面會講RISK-V和x86
 # 組譯器
+組譯器 (Assembler) 能夠將組合語言轉換為目標代碼(機器語言或接近於機器語言的程式碼)。
+在 Unix 系統中，組譯器的輸入為 .s 後綴的檔案，像是: foo.s 。
+此外，組譯器還有一項非常重要的功能: 它可以將擴展指令轉為基礎指令。
+## 基礎指令集
+在談擴展指令集之前，我們先來了解一下指令集的定義。
+指令集顧名思義代表著指令的集合， RISC-V 有多個基本指令集:
+* RV32I
+* RV32E
+* RV64I
+* RV128I
+以 RV32I 指令集來看，該指令集一共有 47 個 32 位地址的指令集並且支持 32 個通用整數寄存器。
+![](https://img-blog.csdnimg.cn/20200412222544930.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3E4NzY1MDc0NDc=,size_16,color_FFFFFF,t_70)
+
+從上圖可以了解不同 Type 的指令如何利用 32 位元的空間，以 I-Type 來看:
+* Bit 20 - Bit 31 用來表示立即數
+* Bit 15 - Bit 19 表示 rs1 (Input 暫存器)
+* Bit 12 - Bit 14 表示 funct (在確定指令屬於哪一個 Type 後，觀察 Funct 來判斷該指令是哪一個操作)
+* Bit 7 - Bit 11 表示 rd (目標暫存器)
+* Bit 0 - Bit 6 為 opcode (用於辨別 Type)
+以 *addi* 指令為例，該指令會將 rs1 存放的數值加上立即數後將結果存放到 rd 中。I-Type 指令的 *opcode* 統一為 0010011，而 addi 的 funct3 為 000。
+再以 *xori* 為例，該指令會將 rs1 存放的數值與立即數進行按位元的 xor 操作，完成後再將結果存放到 rd 中。而 xori 的 funct3 會是 100。
