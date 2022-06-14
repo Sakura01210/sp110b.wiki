@@ -27,4 +27,5 @@ GCC的模塊化設計還允許安裝插件以擴展軟體的功能，例如增�
 GCC的一大功能是可以針對不同平台交叉編譯程序。這意味著，即使開發人員在一個平台上使用GCC，也可以針對另一個目標平台進行編譯。
 
 GCC是在基於Unix的系統上編譯C和C ++程序的最常見選擇之一。如果您正在為Linux開發，那麼GCC是一個不錯的選擇。它也可以用於Windows，不過通常首選其他編譯器，例如Microsoft Visual Studio附帶的編譯器。
+
 [gcc指令集](https://omusico.pixnet.net/blog/post/25368607)
