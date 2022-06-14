@@ -7,6 +7,7 @@ gcc -o hello hello.c
 # 執行編譯好的程式
 ./hello
 ```
+# 介紹
 GNU Compiler Collection也稱為GCC編譯器，是一套以GPL及LGPL許可證所發行的自由軟體，是GNU計劃的關鍵部分，也是自由的類Unix及蘋果計算機Mac OS X操作系統的標準編譯器。
 
 GCC（特別是其中的C語言編譯器）也常被認為是跨平台編譯器的事實標準。
