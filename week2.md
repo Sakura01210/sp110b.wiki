@@ -82,3 +82,4 @@ BIG5在把中文加入系統中時，就有用到第8個byte，表示中文的�
 
 由於 RISC-V 是屬於精減指令架構 (RISC) ，所以就連常見的乘除法操作也會透過擴展指令實作。
 
+[home](https://github.com/Sakura01210/sp110b/wiki)
