@@ -46,10 +46,62 @@ yum install sqlite-devel  // 使用資料庫
 ## Makefile 主要內容
 Makefile 裡主要包含了五個東西：顯式規則、隱式規則、變量定義、文件指示和註釋。
 
-* '顯式規則'：顯式規則表示如何生成一個或多個目標文件。
-* '隱式規則'：比較簡略地書寫 Makefile 規則，例如規則中有 .o 文件，make 會自動的把 .c 文件也加入依賴關係中。
-* '變數定義'：類似 C 語言中的 define，定義的變數都會置換到引用位置上。
-* '文件指示'：
+* 顯式規則：顯式規則表示如何生成一個或多個目標文件。
+* 隱式規則：比較簡略地書寫 Makefile 規則，例如規則中有 .o 文件，make 會自動的把 .c 文件也加入依賴關係中。
+* 變數定義：類似 C 語言中的 define，定義的變數都會置換到引用位置上。
+* 文件指示：
   * 類似 C 語言中的 include，一個 Makefile 中引用另一個 Makefile，如 include makefile.inc。
   * 類似 C 語言中的 預編譯 #if，根據某些情況指定 Makefile 中的有效部分。
-* '註釋與換行'：Makefile 中只有行註釋，用 # 符號；換行則是使用 \ 符號 。
+* 註釋與換行：Makefile 中只有行註釋，用 # 符號；換行則是使用 \ 符號 。
+## Makefile寫法
+```html
+$@ : 該規則的目標文件 (Target file)
+$* : 代表 targets 所指定的檔案，但不包含副檔名
+$< : 依賴文件列表中的第一個依賴文件 (Dependencies file)
+$^ : 依賴文件列表中的所有依賴文件
+$? : 依賴文件列表中新於目標文件的文件列表
+?= 語法 : 若變數未定義，則替它指定新的值。
+:= 語法 : make 會將整個 Makefile 展開後，再決定變數的值。
+```
+```html
+CC := gcc  # 如果有定義了就執行
+CFLAGS = -std=c99 -O0
+TARGET = run  # 宣告變數，要使用需要加上$()
+
+all: $(TARGET)  # all是make 指令下來第一個執行的目標，觸發 $(TARGET)
+
+$(TARGET): sum.c main.c  # $^ 是 sum.c 和 main.c， $@ 是 TARGET
+	$(CC) $(CFLAGS) $^ -o $@  # 執行指令 gcc -std=c99 -O0 sum.c main.c -o run
+
+clean:  # 呼叫 make clean 就會清除所有執行檔案
+	rm -f *.o *.exe $(TARGET) 
+```html
+CC := gcc
+AR := ar
+CFLAGS = -std=c99 -O0
+TARGET = run
+LIB = libstat.a
+
+all: $(TARGET)
+
+# $(TARGET) 觸發 $(LIB) 和 main.o
+$(TARGET): $(LIB) main.o
+	$(CC) $(CFLAGS) $^ -L ./ -lstat -o $@  # -L是gcc指令，連結函式庫
+
+# $(LIB) 觸發 sum.o
+$(LIB): sum.o
+	$(AR) -r $@ $^
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# 上面的執行結果
+# gcc -std=c99 -O0 -c sum.c -o sum.o
+# ar -r libstat.a sum.o
+# ar: creating libstat.a
+# gcc -std=c99 -O0 -c main.c -o main.o
+# gcc -std=c99 -O0 libstat.a main.o -L ./ -lstat -o run
+
+clean:
+	rm -f *.o *.a *.exe $(TARGET)
+```
