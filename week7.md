@@ -75,6 +75,7 @@ $(TARGET): sum.c main.c  # $^ 是 sum.c 和 main.c， $@ 是 TARGET
 
 clean:  # 呼叫 make clean 就會清除所有執行檔案
 	rm -f *.o *.exe $(TARGET) 
+```
 ```html
 CC := gcc
 AR := ar
@@ -105,3 +106,4 @@ $(LIB): sum.o
 clean:
 	rm -f *.o *.a *.exe $(TARGET)
 ```
+[參考網站](https://mropengate.blogspot.com/2018/01/makefile.html)
