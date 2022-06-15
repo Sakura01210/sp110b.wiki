@@ -138,3 +138,156 @@ $ ./c6 -s test/sum.c
 
 
 > fib
+
+```asm
+$ ./c6 test/fib.c
+f(7)=13
+exit(8) cycle = 920
+
+$ ./c6 -s test/fib.c
+1: #include <stdio.h>
+2: 
+3: int f(int n) {
+4:   if (n<=0) return 0;
+    1:930098     ENT  0
+    3:9300A8     LEA  2
+    5:9300B8     LI
+    6:9300C0     PSH
+    7:9300C8     IMM  0
+    9:9300D8     LE
+    A:9300E0     BZ  0?
+    C:9300F0     IMM  0
+    E:930100     LEV
+5:   if (n==1) return 1;
+    F:930108     LEA  2
+   11:930118     LI
+   12:930120     PSH
+   13:930128     IMM  1
+   15:930138     EQ
+   16:930140     BZ  0?
+   18:930150     IMM  1
+   1A:930160     LEV
+6:   return f(n-1) + f(n-2);
+   1B:930168     LEA  2  ## 載入區域變數，做n-1，0和1已經被用掉了，用在返回點和存儲bp
+   1D:930178     LI      ## 載入整數n
+   1E:930180     PSH     ## 推入2
+   1F:930188     IMM  1  ## 做n-1
+   21:930198     SUB
+   22:9301A0     PSH
+   23:9301A8     JSR  1:930098  ## 遞迴
+   25:9301B8     ADJ  1
+   27:9301C8     PSH     ## 為了做加法
+   28:9301D0     LEA  2  ## 載入區域變數，做n-2
+   2A:9301E0     LI
+   2B:9301E8     PSH
+   2C:9301F0     IMM  2  ## a = 2
+   2E:930200     SUB     ## n-2  # n-a
+   2F:930208     PSH 
+   30:930210     JSR  1:930098  ## 遞迴
+   32:930220     ADJ  1
+   34:930230     ADD
+   35:930238     LEV
+7: }
+   36:930240     LEV
+8:
+9: int main() {
+10:   printf("f(7)=%d\n", f(7));
+   37:930248     ENT  0
+   39:930258     ADDR 0:9700A0
+   3B:930268     PSH
+   3C:930270     IMM  7
+   3E:930280     PSH
+   3F:930288     JSR  1:930098
+   41:930298     ADJ  1
+   43:9302A8     PSH
+   44:9302B0     PRTF
+   45:9302B8     ADJ  2
+11: }
+   47:9302C8     LEV
+```
+
+這題可以當專案，可以寫一個 JIT(Just In Time) 編譯引擎(虛擬機)，可以直接執行
+
+
+
+## 遞迴下降
+
+高級編譯器寫法
+
+```c
+void stmt() {
+  int *a, *b;
+  // 陳述 statement
+  if (tk == If) { // if 語句
+    next();
+    if (tk == '(') next(); else { printf("%d: open paren expected\n", line); exit(-1); }
+    expr(Assign);
+    if (tk == ')') next(); else { printf("%d: close paren expected\n", line); exit(-1); }
+    *++e = BZ; b = ++e;
+    stmt();
+    if (tk == Else) { // else 語句
+      *b = (int)(e + 3); *++e = JMP; b = ++e;
+      next();
+      stmt();
+    }
+    *b = (int)(e + 1);
+  }
+  else if (tk == While) { // while 語句
+    next();
+    a = e + 1;  // 記住位置
+    if (tk == '(') next(); else { printf("%d: open paren expected\n", line); exit(-1); }
+    expr(Assign);  // 執行運算式
+    if (tk == ')') next(); else { printf("%d: close paren expected\n", line); exit(-1); }
+    *++e = BZ; b = ++e;  // 記住下一個機器碼位置  // BZ是代表 0 的時候跳，這裡是跳出迴圈
+    stmt();
+    *++e = JMP; *++e = (int)a;  // 跳到a記住的位置
+    *b = (int)(e + 1);   // exp失敗，跳離開
+  }
+  else if (tk == Do){
+    next();
+    a = e + 1;
+    stmt();
+    if (tk == While) next(); else { printf("%d: open while expected\n", line); exit(-1); }
+    if (tk == '(') next(); else { printf("%d: open paren expected\n", line); exit(-1); }
+    expr(Assign);
+    if (tk == ')') next(); else { printf("%d: close paren expected\n", line); exit(-1); }
+    if (tk == ';') next(); else { printf("%d: close ; expected\n", line); exit(-1); }
+    *++e = BNZ; *++e = (int)a; // BNZ是代表不是 0 的時候跳，這裡是跳入迴圈
+  }
+  else if (tk == Return) { // return 語句
+    next();
+    if (tk != ';') expr(Assign);
+    *++e = LEV;
+    if (tk == ';') next(); else { printf("%d: semicolon expected\n", line); exit(-1); }
+  }
+  else if (tk == '{') { // 區塊 {...}
+    next();
+    while (tk != '}') stmt();
+    next();
+  }
+  else if (tk == ';') { // ; 空陳述
+    next();
+  }
+  else { // 指定 assign
+    expr(Assign);
+    if (tk == ';') next(); else { printf("%d: semicolon expected\n", line); exit(-1); }
+  }
+}
+```
+
+
+
+
+
+
+如果要新增for和do while 功能，需要在 enum 加上代號 和 int compile 加上字串
+
+
+
+c6 程式碼看懂了之後，就可以創造自己的語言了，可以自己編譯，自己做虛擬機...
+
+
+
+
+
+我的dowhile做完，測試檔案會顯示do指令找不到!??
