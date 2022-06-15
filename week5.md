@@ -291,3 +291,5 @@ c6 程式碼看懂了之後，就可以創造自己的語言了，可以自己�
 
 
 我的dowhile做完，測試檔案會顯示do指令找不到!??
+
+[home](https://github.com/Sakura01210/sp110b/wiki)
