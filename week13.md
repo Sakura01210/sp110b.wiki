@@ -348,3 +348,5 @@ int net_close(net_t *net) {
 可以參考進階文章: [高效 Web 伺服器開發 - HackMD](https://hackmd.io/@sysprog/fast-web-server)
 
 可以使用epoll，epoll因為只會使用有用到的部分，而不是全部掃描，所以效能會變快
+
+[home](https://github.com/Sakura01210/sp110b/wiki)
