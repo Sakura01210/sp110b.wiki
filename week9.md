@@ -20,3 +20,5 @@
 * 外圍 - 所謂外圍，是指作業系統中除以上三類以外的所有其他部分，通常是用於提供特定進階服務的部件。例如，在微核心結構中，大部分系統服務，以及UNIX中各種守護行程都通常被劃歸此列。
 
 [參考資料](https://zh.wikipedia.org/zh-tw/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F)
+
+[home](https://github.com/Sakura01210/sp110b/wiki)
