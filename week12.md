@@ -102,7 +102,7 @@ int main() {
 
 
 
-![](picture/fecho.png)
+![](https://github.com/stereomp3/sp110b/raw/master/note/picture/fecho.png)
 
 
 
