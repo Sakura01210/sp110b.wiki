@@ -3,11 +3,6 @@
 解譯器很常使用lisp(通常是使用clojure)，lisp是一個函數式的程式，沒有提供迴圈功能，所有需要迴圈的都使用遞迴，需要參考使用法可以看https://github.com/ccc-c/minilisp
 
 
-
-https://github.com/cccbook/sicpjs，使用javascript做出函數式編程
-
-
-
 ```js
 //?代表true的時候觸發，:代表false的時候觸發
 return a == 1 ? a : b   // (a == 1)(true)的時候會回傳a，其他情況回傳b
