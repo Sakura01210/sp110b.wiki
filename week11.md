@@ -44,3 +44,5 @@ int main()
 }
 ```
 以上內容來自 [程式人月刊 陳鍾誠](https://medium.com/%E7%A8%8B%E5%BC%8F%E4%BA%BA%E6%9C%88%E5%88%8A/%E7%AB%B6%E7%88%AD%E6%83%85%E6%B3%81%E7%9A%84c%E8%AA%9E%E8%A8%80%E7%AF%84%E4%BE%8B-1a88df31c20e)
+
+[home](https://github.com/Sakura01210/sp110b/wiki)
