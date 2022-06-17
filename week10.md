@@ -97,3 +97,5 @@ if在幹嘛 = =
 
 ((lambda (x) (+ x x x)) 3)   ## 3傳入到前面的x，裡面的3x是回傳值
 ```
+
+[home](https://github.com/Sakura01210/sp110b/wiki)
