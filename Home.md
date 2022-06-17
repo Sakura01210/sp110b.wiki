@@ -6,4 +6,4 @@
 * [week6](https://github.com/Sakura01210/sp110b/wiki/week6)
 * [week7](https://github.com/Sakura01210/sp110b/wiki/week7)
 * [week8](https://github.com/Sakura01210/sp110b/wiki/week8)
-* [week8](https://github.com/Sakura01210/sp110b/wiki/week9)
+* [week9](https://github.com/Sakura01210/sp110b/wiki/week9)
